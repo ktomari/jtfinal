@@ -1,0 +1,75 @@
+---
+title: ""
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+
+```{r}
+#| include: false
+here::i_am("index.qmd")
+library(here)
+source(here::here("init.R"))
+
+# source("server_functions.R")
+library(plotly)
+library(DT)
+library(visNetwork)
+# library(shiny)
+# library(bslib)
+library(tidygraph)
+library(kableExtra)
+```
+
+# Broadly Beneficial as Level
+
+In this version, all the 0.25 scores are coded as "broadly beneficial" to salinity management without impeding the scenario.
+
+## Overall Scenario Score by Strategy
+
+```{r}
+#| echo: false
+viz_counts(
+  data = overall_scenario_score_by_strategy_area(dat$scenario_scores_by_action),
+  categorical = "strategy_area",
+  x_ = "score",
+  y_ = "scenario",
+  color_ = "area_color"
+)
+```
+
+
+
+# Remote as Level
+
+In this version, actions with at least one 0-ranked scenario have 0.25 scores coded as "remote", and actions where at least one level is 0.25 and no scenarios have score of 0 are coded as "broadly beneficial. In these latter cases, the 0.25 scores are dropped and "broadly beneficial" is turned into a new variable.
+
+```{r}
+#| echo: false
+viz_counts(
+  data = overall_scenario_score_by_strategy_area(dat$scenario_scores_by_action2),
+  categorical = "strategy_area",
+  x_ = "score",
+  y_ = "scenario",
+  color_ = "area_color"
+)
+```
+
+Below is a table of all actions that are minimally broadly beneficial actions for salinity management across all scenarios. This list does not indicate the actions that are most impactful, but do provide actions that could work in tandem with any of the scenarios.
+
+```{r}
+#| echo: false
+broadly_bene <- dat$scenario_scores_by_action2 %>%
+  dplyr::filter(is_broadly_beneficial == TRUE) %>%
+  dplyr::rowwise() %>%
+  dplyr::mutate(sum_broadly_beneficial = sum(dplyr::c_across(tidyselect::all_of(snm)))) %>%
+  dplyr::ungroup() %>%
+  dplyr::arrange(dplyr::desc(sum_broadly_beneficial)) %>%
+  dplyr::rename(score = sum_broadly_beneficial) %>%
+  dplyr::select(action, keywords, score)
+
+kableExtra::kable(broadly_bene)
+```
+

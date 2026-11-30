@@ -1,0 +1,15 @@
+project:
+  type: website
+  render:
+    - index.qmd
+
+website:
+  title: "JT Governance"
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+
+format:
+  html:
+    theme: flatly
