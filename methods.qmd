@@ -1,0 +1,13 @@
+---
+title: "Methods"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+
+This document offers a more technical explanation of the methods employed in the governance analysis of Just Transitions. For an overview of the governance analysis, see the home page.
+
+# Adaptation Plan Actions
+

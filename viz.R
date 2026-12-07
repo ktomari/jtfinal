@@ -63,6 +63,7 @@ viz_counts <- function(
     y_,
     color_ = NA,
     show_legend = TRUE
+    # scale_interval = 10
     ){
   stopifnot("data.frame" %in% class(data))
   stopifnot(identical(class(categorical), "character"))
@@ -134,6 +135,11 @@ viz_counts <- function(
       # bargap = 0.5,
       # xaxis = list(title = x_),
       # yaxis = list(title = y_),
+      # yaxis = list(
+      #   tickmode = "linear",
+      #   # tick0 = 0,  # first tick
+      #   dtick = scale_interval # interval between ticks
+      # ),
       hovermode = "closest",
       legend = list(visible = show_legend)
     )

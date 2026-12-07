@@ -2,6 +2,7 @@ project:
   type: website
   render:
     - index.qmd
+    - methods.qmd
 
 website:
   title: "JT Governance"
@@ -9,6 +10,8 @@ website:
     left:
       - text: "Home"
         href: index.qmd
+      - text: "Methods"
+        href: methods.qmd
 
 format:
   html:

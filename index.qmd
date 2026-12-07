@@ -23,16 +23,49 @@ library(tidygraph)
 library(kableExtra)
 ```
 
-# Broadly Beneficial as Level
 
-In this version, all the 0.25 scores are coded as "broadly beneficial" to salinity management without impeding the scenario.
+Throughout the life of the Just Transitions project, our team has been asked numerous times how the various scenarios might be made reality. This is a difficult question to answer because of the complexity of how the Delta is *governed*. In order to determine how any of the JT scenarios might be realized, we would have to consider factors like the funding sources, key institutions and organizations on-the-ground, relevant laws and policies, a forecast of major state priorities, and the networks of collaboration and knowledge-making around Delta science and management, among other things. In order to give a glimpse of what it might take to realize the scenarios, Just Transitions examined how our project connects with the Delta Adaptation Plan (2025), a key planning document published by the Delta Stewardship Council, one of the central governing agencies of the Delta. 
 
-## Overall Scenario Score by Strategy
+# Governance Analysis Approach
+
+The Adaptation Plan helpfully describes 22 management strategies, 129 actions, and dozens of key institutions and organizations that might be involved in a future of "adaptive governance" in the Delta. Adaptive governance is an approach to environmental decision making that tries to address the uncertainties of climate change, "by creating institutions and processes that build in flexibility to respond to changes that cannot be fully anticipated." The Just Transitions project carefully rated each action to develop a sense of the overlap between each scenario and the Adaptation Plan. In so doing, we were able to generate a list of important actions and lead actors in the future governance of the Delta under each scenario. The results below serve as only a slice of all the components necessary to realize a scenario, but should still serve to offer some pathways to explore.
+
+# Scenarios and Actions
+
+In this analysis, we examined all scenarios of the Just Transitions project, minus Business As Usual, and adding the general potential future condition of increased flows into the Delta by reducing southern water exports. We wanted to see how well each of these scenarios compared to the potential future actions listed in the Adaptation Plan (AP). We specifically looked at how each implementation action in the AP aligned with each scenario. We rated each of the 129 actions at various levels of alignment, from most closely aligned to unaligned:
+
+* Core. Is the action a "core" function of the Just Transitions scenario?
+* Intermediate. Does the action have an "intermediate" function in the scenario? This could mean that the action is closely aligned, but in some small way deviates from the intended scope of the scenario.
+* Peripheral. Is the action a "peripheral" component of the scenario? In this case, the action could play a role in realizing the scenario, but is not a defining action for the scenario.
+* Broadly Beneficial. Does this action have broadly beneficial effects on Delta salinity management and potentially work in parallel to the scenario? In other words, the action could be useful, but does not fall in the scope of the scenario's intended interventions in Delta environmental management.
+* Unrelated. The action is not tied to the scenario.
+
+Another way to think about this approach to consider how "on target" each Adaptation Plan action is for the Just Transitions scenario. This approach does not tell us which actions will have the greatest benefit for salinity management, but it does offer us a sense of how well the scenario "plays nice" with existing considerations of one of the key agencies in Delta governance.
+
+## Scenarios and Actions: Overview
+
+In this first figure below, the bar graph demonstrates the overall alignment of each scenario with the Adaptation Plan, and the portion each rating level that determines that score. Overall, `r snm[2]` (NGW) has the greatest alignment with the AP. This suggests that the NGW scenario overlaps strongly with many of the existing priorities for future of adaptive governance of the Delta. There are a number of opportunities to build in climate resilience in this scenario. In contrast, the `r snm[6]` has the least overlap and least number of opportunities to build in climate resilience as a central part of this scenario. This does not imply that actions that build climate resilience could not be pursued in tandem with `r snm[6]`, but simply that it is not central feature of the scenario.
+
+Additionally, this figure also demonstrates how central each action was to the characteristic features of each scenario. `r paste0(snm[c(2, 1, 4)], collapse = ", ")` has many of their characteristic features considered in the Adaptation Plan given their higher "core" and "intermediate" values, whereas `r paste0(snm[c(3, 6)], collapse = " and ")` have much fewer key actions that are considered in the AP. The scenario that most benefits from indirect, but potentially beneficial salinity management actions is `r snm[6]`. This makes sense given the scenarios less well defined pathways.
 
 ```{r}
 #| echo: false
 viz_counts(
-  data = overall_scenario_score_by_strategy_area(dat$scenario_scores_by_action),
+  data = overall_scenario_score_by_code(adjust_broadly_bene(0.05)),
+  categorical = "level",
+  x_ = "score",
+  y_ = "scenario",
+  color_ = "color"
+)
+```
+In the following figure, the scenario and actions are depicted as above, except revealing the relative portion of each of the four main strategy areas of the Adaptation Plan, strategies that focus on policy or agency interventions in agriculture, water supply reliability, flood risk in the Delta, and ecosystem function and well-being in the Delta. For example, adaptive actions that feature support of climate resilience in Delta agriculture are most concentrated in `r snm[2]`. In comparison, `r snm[4]` and `r snm[3]` have similar levels of actions geared toward climate adaptation, but their relative focus differs and is discernible by the relative strategy area scores. `r snm[4]`, for instance, has a greater focus on flood risk mitigation and lesser focus on ecosystem support, such as habitat restoration.
+
+<!-- Expand on what water supply reliability means? -->
+
+```{r}
+#| echo: false
+viz_counts(
+  data = overall_scenario_score_by_strategy_area(adjust_broadly_bene(0.05)),
   categorical = "strategy_area",
   x_ = "score",
   y_ = "scenario",
@@ -40,29 +73,16 @@ viz_counts(
 )
 ```
 
+## Broadly Beneficial Actions
 
+Below is a table of all top actions that at minimum are broadly beneficial actions for salinity management across all scenarios.[^top_actions] This list does not indicate which actions are most impactful, but do highlight those that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing while being undecided about which scenario to pursue.
 
-# Remote as Level
-
-In this version, actions with at least one 0-ranked scenario have 0.25 scores coded as "remote", and actions where at least one level is 0.25 and no scenarios have score of 0 are coded as "broadly beneficial. In these latter cases, the 0.25 scores are dropped and "broadly beneficial" is turned into a new variable.
-
-```{r}
-#| echo: false
-viz_counts(
-  data = overall_scenario_score_by_strategy_area(dat$scenario_scores_by_action2),
-  categorical = "strategy_area",
-  x_ = "score",
-  y_ = "scenario",
-  color_ = "area_color"
-)
-```
-
-Below is a table of all actions that are minimally broadly beneficial actions for salinity management across all scenarios. This list does not indicate the actions that are most impactful, but do provide actions that could work in tandem with any of the scenarios.
+[^top_actions]: Determined as the top quintile.
 
 ```{r}
 #| echo: false
-broadly_bene <- dat$scenario_scores_by_action2 %>%
-  dplyr::filter(is_broadly_beneficial == TRUE) %>%
+broadly_bene <- adjust_broadly_bene(0.1) %>%
+  dplyr::filter(is_beneficial_across == TRUE) %>%
   dplyr::rowwise() %>%
   dplyr::mutate(sum_broadly_beneficial = sum(dplyr::c_across(tidyselect::all_of(snm)))) %>%
   dplyr::ungroup() %>%
@@ -70,6 +90,29 @@ broadly_bene <- dat$scenario_scores_by_action2 %>%
   dplyr::rename(score = sum_broadly_beneficial) %>%
   dplyr::select(action, keywords, score)
 
+threshold <- broadly_bene$score %>%
+      quantile(probs = seq(0, 1, 0.2)) %>%
+      `[`(5)
+
+broadly_bene <- broadly_bene %>%
+  dplyr::filter(score >= threshold)
+
 kableExtra::kable(broadly_bene)
 ```
+## Eco Machine
+
+```{r}
+#| echo: false
+sce <- snm[1]
+
+viz_counts(
+    data = sscores[[sce]],
+    categorical = "action_id",
+    x_ = "score",
+    y_ = "area",
+    color_ = "area_color",
+    show_legend = FALSE
+)
+```
+
 

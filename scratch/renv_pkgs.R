@@ -15,7 +15,8 @@ for (pkg in c(
   # "bslib",
   # "here",
   # "DT",
-  # "kableExtra"
+  # "kableExtra",
+  # "readr"
 )) {
   renv::install(pkg)
 }

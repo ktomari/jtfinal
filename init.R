@@ -36,23 +36,29 @@ pal_strategy <- c(
   WSR = "Peach"
 )
 
-cb <- data.frame(
-  level = c(
-    "Core",
-    "Intermediate",
-    "Peripheral",
-    "Remote or BB"
-  ),
-  score = c(
-    1,
-    0.75,
-    0.5,
-    0.25
-  )
-) %>%
-  dplyr::arrange(score) %>%
-  dplyr::mutate(level = forcats::fct(level))
 
 
 source(here::here("data_wrangling.R"))
+
+cb <- create_cb(dat$scenario_scores_by_action)
+
+pal_code <- hcl.colors(
+  n = length(cb$level),
+  palette = "Emrld") %>%
+  setNames(as.character(cb$level))
+
+# scenario_scores_by_area ----
+sscores <- purrr::map(
+  .x = snm,
+  .f = ~scenario_scores_by_area(.x)
+) %>%
+  setNames(snm)
+
+# # sce_unique ----
+# sunique <- purrr::map(
+#   .x = snm,
+#   .f = ~sce_unique(.x)
+# ) %>%
+#   setNames(snm)
+
 source(here::here("viz.R"))
