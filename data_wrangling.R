@@ -328,8 +328,8 @@ top_actions <- function(ssba) {
   
   # Calculate last quartile threshold
   cutoff <- top_actions$score %>%
-    quantile() %>%
-    `[`(4)
+    quantile(probs = seq(0, 1, 0.2)) %>%
+    `[`(5)
   
   # Filter out other quartiles
   top_actions <- top_actions %>%
