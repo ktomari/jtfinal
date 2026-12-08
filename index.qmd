@@ -73,13 +73,15 @@ viz_counts(
 )
 ```
 
-## Prioritizing Actions
+## Prioritizing Actions {#sec-priority_actions}
 
-Beyond grouping actions by alignment score, strategy area and scenario, it is useful to identify actions that could be prioritized even when no scenario is favored overall. Below are two lists that assist in filtering out important actions: those that are broadly beneficial and those that were identified as key actions for Just Transitions.
+Beyond grouping actions by alignment score, strategy area and scenario, it is useful to identify actions that could be prioritized even when no scenario is favored overall. Below are two lists that assist in filtering out important actions: those that are generally beneficial and those that were identified as key actions for Just Transitions.
 
-### Broadly Beneficial Actions
+### Generally Beneficial Actions {#sec-gen-ben}
 
-In the table below, top actions that at minimum broadly beneficial for salinity management across all scenarios are presented.[^top_actions] This list does not indicate which actions are most impactful or important, but does highlight those that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing while being undecided about which scenario to pursue.
+In the table below, top actions that at minimum broadly beneficial for salinity management across all scenarios are presented.[^top_actions] Stated differently, these actions rank the highest among all actions that were common to all scenarios. 
+
+This list does not indicate which actions are most impactful or important, but does highlight actions that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing while being undecided about which scenario to pursue.
 
 [^top_actions]: Determined as the top quintile.
 
@@ -113,6 +115,8 @@ In order to get a sense of Just Transitions more broadly, it is worth understand
 
 One important caveat is that scenarios with more highly aligned actions have an outsized effect on this ranking. Nevertheless, this list offers a glimpse into how Just Transitions participants might prioritize adaptive actions.
 
+In the table below, a column that indicates each action's overlap with Generally Beneficial Actions (see @sec-gen-ben) is provided.
+
 ```{r}
 #| echo: false
 
@@ -121,13 +125,15 @@ overall_top_actions <- top_actions(dat$scenario_scores_by_action)
 overall_top_actions %>%
   dplyr::select(action, score, min_rank) %>%
   dplyr::rename(rank = min_rank) %>%
-  dplyr::mutate(`also Broadly Beneficial` = action %in% broadly_bene$action) %>%
+  dplyr::mutate(`generally beneficial` = action %in% broadly_bene$action) %>%
   kableExtra::kable()
 ```
 
 ## Scenarios
 
-In the following subsections, each scenario is examined individually. All scenarios have stacked bar graphs that list all relevant actions. The graphs are ordered such that the highest aligned strategy areas appear at the top, and the highest aligned actions appear on the right extremity in lime green. (All actions in the same color are of equal alignment.) The highest aligned actions indicate the most overlap between Adaptation Actions and the Scenario (not the most important). In other words, if decision makers were to adopt a scenario, the core/lime green actions would by priority actions among the list of 129 adaptation actions in the AP.
+In the following subsections, each scenario is examined individually. All scenarios have stacked bar graphs that list all relevant actions. The graphs are ordered such that the highest aligned strategy areas appear at the top, and the highest aligned actions appear on the right extremity in lime green. (All actions in the same color are of equal alignment.) The highest aligned actions indicate the most overlap between Adaptation Actions and the Scenario (not the most important). In other words, if decision makers were to adopt a scenario, the core/lime green actions would be priority actions among the list of 129 adaptation actions in the AP.
+
+In addition to a bar graph with all relevant actions, each subsection considers the actions in the scenario that fall under the priority lists discussed above (@sec-priority_actions). For some scenarios, the list of core actions that fall onto these priority lists are few to none, so instead their intermediate actions are highlighted if possible.
 
 ### Eco Machine
 
@@ -147,7 +153,7 @@ viz_counts(
 )
 ```
 
-Some of these core actions are also in the priority lists of key JT and beneficial actions, like ECO-1-1. The table below shows core Eco Machine actions that are present in these two lists. If decision makers are undecided about which scenario to pursue but favor Eco Machine more strongly, these would be safe options to prioritize.
+Some of these core actions are also in the priority lists of key JT and generally beneficial actions, like ECO-1-1. The table below shows core Eco Machine actions that are present in these two lists. If decision makers are undecided about which scenario to pursue but favor Eco Machine more strongly, these would be safe options to prioritize.
 
 ```{r}
 #| echo: false
@@ -179,7 +185,7 @@ viz_counts(
 )
 ```
 
-A number of its core actions fall under the priority lists as well. These core actions are both broadly beneficial and key JT actions. There is a strong overlap between Eco Machine and New Green Watershed, so many of the core actions are shared between these scenarios. However, NGW also has some distinctive priority actions which are indicated under the column `Unique`.
+A number of its core actions fall under the priority lists as well. Again, these core actions are both generally beneficial and key JT actions. There is a strong overlap between Eco Machine and New Green Watershed, so many of the core actions are shared between these scenarios. However, NGW also has some distinctive priority actions which are indicated under the column `Unique`.
 
 ```{r}
 #| echo: false
@@ -212,6 +218,22 @@ viz_counts(
     color_ = "level_color",
     show_legend = FALSE
 )
+```
+
+Among these two intermediate actions, only one appears in the list of key Just Transitions actions, and neither appear in the list of broadly beneficial actions.[^tunnel_bene_actions]
+
+[^tunnel_bene_actions]: The Tunnel does share many weakly aligned actions with other scenarios that might be considered broadly beneficial. However, the important point is that none of these fall under the rubric of both generally beneficial across all scenarios and 
+
+```{r}
+#| echo: false
+
+sp3 <- sscores[[sce]] %>%
+  dplyr::filter(score == 0.75 & 
+                  action %in% overall_top_actions$action) %>%
+  dplyr::select(action) 
+
+sp3 %>%
+  kableExtra::kable()
 ```
 
 ### Bolster & Fortify
@@ -248,7 +270,7 @@ sp4 %>%
 
 ### Calling on Reserves
 
-Similar to `r snm[4]`, `r snm[5]` has few core actions. Unlike `r snm[4]`, `r snm[5]` has far fewer intermediate actions. This suggests that many AP actions will only weakly align with `r snm[5]`. However, the two core actions of this scenario are distinctive and do not fall under the priority actions of other scenarios.
+Similar to `r snm[4]`, `r snm[5]` has few core actions. Unlike `r snm[4]`, `r snm[5]` has far fewer intermediate actions. This suggests that many AP actions will only weakly align with `r snm[5]`. In addition, the two core actions of this scenario are distinctive and do not fall under the priority actions lists.
 
 ```{r}
 #| echo: false
@@ -262,6 +284,19 @@ viz_counts(
     color_ = "level_color",
     show_legend = FALSE
 )
+```
+
+Only one of the intermediate actions is a key action of Just Transitions. None of the intermediate actions are generally beneficial. 
+
+```{r}
+#| echo: false
+sp5 <- sscores[[sce]] %>%
+  dplyr::filter(score == 0.75 & 
+                  action %in% overall_top_actions$action) %>%
+  dplyr::select(action)
+
+sp5 %>%
+  kableExtra::kable()
 ```
 
 ### Increased Outflow
@@ -280,6 +315,19 @@ viz_counts(
     color_ = "level_color",
     show_legend = FALSE
 )
+```
+
+A few intermediate actions are ranked among the key Just Transitions actions.
+
+```{r}
+#| echo: false
+sp6 <- sscores[[sce]] %>%
+  dplyr::filter(score == 0.75 & 
+                  action %in% overall_top_actions$action) %>%
+  dplyr::select(action)
+
+sp6 %>%
+  kableExtra::kable()
 ```
 
 ## Actions Takeaway
