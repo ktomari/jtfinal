@@ -47,6 +47,11 @@ pal_code <- hcl.colors(
   palette = "Emrld") %>%
   setNames(as.character(cb$level))
 
+pal_code_tb <- tibble::tibble(
+  level = as.factor(names(pal_code)),
+  level_color = pal_code
+)
+
 # scenario_scores_by_area ----
 sscores <- purrr::map(
   .x = snm,

@@ -24,15 +24,15 @@ library(kableExtra)
 ```
 
 
-Throughout the life of the Just Transitions project, our team has been asked numerous times how the various scenarios might be made reality. This is a difficult question to answer because of the complexity of how the Delta is *governed*. In order to determine how any of the JT scenarios might be realized, we would have to consider factors like the funding sources, key institutions and organizations on-the-ground, relevant laws and policies, a forecast of major state priorities, and the networks of collaboration and knowledge-making around Delta science and management, among other things. In order to give a glimpse of what it might take to realize the scenarios, Just Transitions examined how our project connects with the Delta Adaptation Plan (2025), a key planning document published by the Delta Stewardship Council, one of the central governing agencies of the Delta. 
+Throughout the life of the Just Transitions project, our team has been asked numerous times how the various scenarios might be made reality. This is a difficult question to answer because of the complexity of how the Delta is *governed*. In order to determine how any of the JT scenarios might be realized, we would have to consider factors like the funding sources, key institutions and organizations on-the-ground, relevant laws and policies, a forecast of major state priorities, and the networks of collaboration and knowledge-making around Delta science and management, among other considerations. In order to provide a glimpse of what it might take to realize the scenarios, Just Transitions examined how our project connects with the Delta Adaptation Plan (2025), a key planning document published by the Delta Stewardship Council, one of the central governing agencies of the Delta. 
 
 # Governance Analysis Approach
 
-The Adaptation Plan helpfully describes 22 management strategies, 129 actions, and dozens of key institutions and organizations that might be involved in a future of "adaptive governance" in the Delta. Adaptive governance is an approach to environmental decision making that tries to address the uncertainties of climate change, "by creating institutions and processes that build in flexibility to respond to changes that cannot be fully anticipated." The Just Transitions project carefully rated each action to develop a sense of the overlap between each scenario and the Adaptation Plan. In so doing, we were able to generate a list of important actions and lead actors in the future governance of the Delta under each scenario. The results below serve as only a slice of all the components necessary to realize a scenario, but should still serve to offer some pathways to explore.
+The Adaptation Plan helpfully describes 22 management strategies with a total of 129 implementation actions, and dozens of key institutions and organizations that might be involved in a future of "adaptive governance" in the Delta. Adaptive governance is an approach to environmental decision making that tries to address the uncertainties of climate change, "by creating institutions and processes that build in flexibility to respond to changes that cannot be fully anticipated." The Just Transitions project carefully rated each action to develop a sense of the overlap between each scenario and the Adaptation Plan. In so doing, we were able to generate a list of important actions and lead actors in the future governance of the Delta under each scenario. The results below serve as only a slice of all the components necessary to realize a scenario, but still offer some pathways to explore.
 
 # Scenarios and Actions
 
-In this analysis, we examined all scenarios of the Just Transitions project, minus Business As Usual, and adding the general potential future condition of increased flows into the Delta by reducing southern water exports. We wanted to see how well each of these scenarios compared to the potential future actions listed in the Adaptation Plan (AP). We specifically looked at how each implementation action in the AP aligned with each scenario. We rated each of the 129 actions at various levels of alignment, from most closely aligned to unaligned:
+In this analysis, we examined all scenarios of the Just Transitions project, minus **Business As Usual**, and adding the general potential future condition of **Increased Flows** into the Delta by reducing southern water exports. We wanted to see how well each of these scenarios compared to the potential future actions listed in the Adaptation Plan (AP). We specifically looked at how each implementation action in the AP aligned with each scenario. We rated each of the 129 actions at various levels of alignment, from most closely aligned to unaligned:
 
 * Core. Is the action a "core" function of the Just Transitions scenario?
 * Intermediate. Does the action have an "intermediate" function in the scenario? This could mean that the action is closely aligned, but in some small way deviates from the intended scope of the scenario.
@@ -40,13 +40,13 @@ In this analysis, we examined all scenarios of the Just Transitions project, min
 * Broadly Beneficial. Does this action have broadly beneficial effects on Delta salinity management and potentially work in parallel to the scenario? In other words, the action could be useful, but does not fall in the scope of the scenario's intended interventions in Delta environmental management.
 * Unrelated. The action is not tied to the scenario.
 
-Another way to think about this approach to consider how "on target" each Adaptation Plan action is for the Just Transitions scenario. This approach does not tell us which actions will have the greatest benefit for salinity management, but it does offer us a sense of how well the scenario "plays nice" with existing considerations of one of the key agencies in Delta governance.
+Another way to think about this approach is to consider how "on target" each Adaptation Plan action is for the Just Transitions scenario. This approach does not tell us which actions will have the greatest benefit for salinity management, but it does offer us a sense of how well the scenario "plays nice" with existing considerations of one of the key agencies in Delta governance.
 
 ## Scenarios and Actions: Overview
 
-In this first figure below, the bar graph demonstrates the overall alignment of each scenario with the Adaptation Plan, and the portion each rating level that determines that score. Overall, `r snm[2]` (NGW) has the greatest alignment with the AP. This suggests that the NGW scenario overlaps strongly with many of the existing priorities for future of adaptive governance of the Delta. There are a number of opportunities to build in climate resilience in this scenario. In contrast, the `r snm[6]` has the least overlap and least number of opportunities to build in climate resilience as a central part of this scenario. This does not imply that actions that build climate resilience could not be pursued in tandem with `r snm[6]`, but simply that it is not central feature of the scenario.
+In this first figure below, the stacked bar graph demonstrates the overall alignment of each scenario with the Adaptation Plan (AP), and the proportion of each rating level that determines that score. Overall, `r snm[2]` (NGW) has the greatest alignment with the AP. This suggests that the NGW scenario overlaps strongly with many of the existing priorities for the future of adaptive governance of the Delta. Stated differently, there are a number of opportunities to build in climate resilience through the execution of this scenario. In contrast, the `r snm[6]` has the least overlap and least number of opportunities to build in climate resilience as a central part of this scenario. This does not imply that actions that build climate resilience could not be pursued in tandem with `r snm[6]`, but simply that it is not central feature of the scenario.
 
-Additionally, this figure also demonstrates how central each action was to the characteristic features of each scenario. `r paste0(snm[c(2, 1, 4)], collapse = ", ")` has many of their characteristic features considered in the Adaptation Plan given their higher "core" and "intermediate" values, whereas `r paste0(snm[c(3, 6)], collapse = " and ")` have much fewer key actions that are considered in the AP. The scenario that most benefits from indirect, but potentially beneficial salinity management actions is `r snm[6]`. This makes sense given the scenarios less well defined pathways.
+Additionally, this figure also demonstrates how central each action was to the characteristic features of each scenario. `r paste0(snm[c(2, 1, 4)], collapse = ", ")` has many of their characteristic features considered in the Adaptation Plan given their higher "core" and "intermediate" values, whereas `r paste0(snm[c(3, 6)], collapse = " and ")` have much fewer key actions that are considered in the AP. The scenario that most benefits from indirect, but potentially beneficial salinity management actions is `r snm[6]`. This makes sense given the scenario's less well defined pathways.
 
 ```{r}
 #| echo: false
@@ -73,9 +73,13 @@ viz_counts(
 )
 ```
 
-## Broadly Beneficial Actions
+## Prioritizing Actions
 
-Below is a table of all top actions that at minimum are broadly beneficial actions for salinity management across all scenarios.[^top_actions] This list does not indicate which actions are most impactful, but do highlight those that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing while being undecided about which scenario to pursue.
+Beyond grouping actions by alignment score, strategy area and scenario, it is useful to identify actions that could be prioritized even when no scenario is favored overall. Below are two lists that assist in filtering out important actions: those that are broadly beneficial and those that were identified as key actions for Just Transitions.
+
+### Broadly Beneficial Actions
+
+In the table below, top actions that at minimum broadly beneficial for salinity management across all scenarios are presented.[^top_actions] This list does not indicate which actions are most impactful or important, but does highlight those that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing while being undecided about which scenario to pursue.
 
 [^top_actions]: Determined as the top quintile.
 
@@ -95,11 +99,39 @@ threshold <- broadly_bene$score %>%
       `[`(5)
 
 broadly_bene <- broadly_bene %>%
-  dplyr::filter(score >= threshold)
+  dplyr::filter(score >= threshold) %>%
+  dplyr::mutate(rank = dplyr::min_rank(dplyr::desc(score)))
 
 kableExtra::kable(broadly_bene)
 ```
-## Eco Machine
+
+### Key Just Transitions Actions
+
+The list of scenarios in Just Transitions offers the key scenarios as envisioned by participants in the "participatory scenario planning" workshops we facilitated. In other words, they do not represent the full gamut of distinct scenarios for the future of Delta salinity management, but they do offer a sample of scenarios determined to be important or noteworthy by workshop participants. 
+
+In order to get a sense of Just Transitions more broadly, it is worth understanding which actions align most strongly between the Adaptation Plan and all scenarios overall. The list of actions below demonstrate the highest alignment scores for all scenarios combined, meaning that actions that are considered "core" and align with multiple scenarios rank the highest. While this list does not represent the most important actions for adaptive salinity management more broadly, they do represent the key actions identified for Just Transitions. 
+
+One important caveat is that scenarios with more highly aligned actions have an outsized effect on this ranking. Nevertheless, this list offers a glimpse into how Just Transitions participants might prioritize adaptive actions.
+
+```{r}
+#| echo: false
+
+overall_top_actions <- top_actions(dat$scenario_scores_by_action)
+
+overall_top_actions %>%
+  dplyr::select(action, score, min_rank) %>%
+  dplyr::rename(rank = min_rank) %>%
+  dplyr::mutate(`also Broadly Beneficial` = action %in% broadly_bene$action) %>%
+  kableExtra::kable()
+```
+
+## Scenarios
+
+In the following subsections, each scenario is examined individually. All scenarios have stacked bar graphs that list all relevant actions. The graphs are ordered such that the highest aligned strategy areas appear at the top, and the highest aligned actions appear on the right extremity in lime green. (All actions in the same color are of equal alignment.) The highest aligned actions indicate the most overlap between Adaptation Actions and the Scenario (not the most important). In other words, if decision makers were to adopt a scenario, the core/lime green actions would by priority actions among the list of 129 adaptation actions in the AP.
+
+### Eco Machine
+
+Unsurprisingly, the highest aligned strategy area is Ecosystem strategies. Most of the "core" actions also fall under the Ecosystem heading (n = `r sscores[[snm[1]]] %>% dplyr::filter(score == 1 & area == "Ecosystem") %>% nrow()`). 
 
 ```{r}
 #| echo: false
@@ -110,9 +142,145 @@ viz_counts(
     categorical = "action_id",
     x_ = "score",
     y_ = "area",
-    color_ = "area_color",
+    color_ = "level_color",
     show_legend = FALSE
 )
 ```
 
+Some of these core actions are also in the priority lists of key JT and beneficial actions, like ECO-1-1. The table below shows core Eco Machine actions that are present in these two lists. If decision makers are undecided about which scenario to pursue but favor Eco Machine more strongly, these would be safe options to prioritize.
+
+```{r}
+#| echo: false
+sp1 <- sscores[[sce]] %>%
+  dplyr::filter(score == 1 & 
+                  action %in% broadly_bene$action & 
+                  action %in% overall_top_actions$action) %>%
+  dplyr::select(action)
+
+sp1 %>%
+  kableExtra::kable()
+```
+
+### New Green Watershed
+
+Compared to other scenarios, NGW has the great number of Adaptation Plan actions overall, and the greatest number of "core" actions. This means it has the highest alignment with the AP and the greatest number of opportunities for planning a climate resilient Delta. However, this also suggests the highest complexity, requiring unparalleled collaboration in its governance.
+
+```{r}
+#| echo: false
+sce <- snm[2]
+
+viz_counts(
+    data = sscores[[sce]],
+    categorical = "action_id",
+    x_ = "score",
+    y_ = "area",
+    color_ = "level_color",
+    show_legend = FALSE
+)
+```
+
+A number of its core actions fall under the priority lists as well. These core actions are both broadly beneficial and key JT actions. There is a strong overlap between Eco Machine and New Green Watershed, so many of the core actions are shared between these scenarios. However, NGW also has some distinctive priority actions which are indicated under the column `Unique`.
+
+```{r}
+#| echo: false
+
+sp2 <- sscores[[sce]] %>%
+  dplyr::filter(score == 1 & 
+                  action %in% broadly_bene$action & 
+                  action %in% overall_top_actions$action) %>%
+  dplyr::select(action) %>%
+  dplyr::mutate(`Unique` = !(action %in% sp1$action)) %>%
+  dplyr::arrange(dplyr::desc(`Unique`))
+
+sp2 %>%
+  kableExtra::kable()
+```
+
+### Tunnel
+
+The Tunnel has no core adaptive actions associated with it based on the Just Transitions alignment rating system. However, two water supply reliability actions do have intermediate alignment.
+
+```{r}
+#| echo: false
+sce <- snm[3]
+
+viz_counts(
+    data = sscores[[sce]],
+    categorical = "action_id",
+    x_ = "score",
+    y_ = "area",
+    color_ = "level_color",
+    show_legend = FALSE
+)
+```
+
+### Bolster & Fortify
+
+This scenario has a number of actions that align with the Adaptation Plan intermediately, but only three core actions.
+
+```{r}
+#| echo: false
+sce <- snm[4]
+
+viz_counts(
+    data = sscores[[sce]],
+    categorical = "action_id",
+    x_ = "score",
+    y_ = "area",
+    color_ = "level_color",
+    show_legend = FALSE
+)
+```
+
+Only one of these core actions fall under the priority lists.
+
+```{r}
+#| echo: false
+sp4 <- sscores[[sce]] %>%
+  dplyr::filter(score == 1 & 
+                  action %in% broadly_bene$action & 
+                  action %in% overall_top_actions$action) %>%
+  dplyr::select(action)
+
+sp4 %>%
+  kableExtra::kable()
+```
+
+### Calling on Reserves
+
+Similar to `r snm[4]`, `r snm[5]` has few core actions. Unlike `r snm[4]`, `r snm[5]` has far fewer intermediate actions. This suggests that many AP actions will only weakly align with `r snm[5]`. However, the two core actions of this scenario are distinctive and do not fall under the priority actions of other scenarios.
+
+```{r}
+#| echo: false
+sce <- snm[5]
+
+viz_counts(
+    data = sscores[[sce]],
+    categorical = "action_id",
+    x_ = "score",
+    y_ = "area",
+    color_ = "level_color",
+    show_legend = FALSE
+)
+```
+
+### Increased Outflow
+
+Similar to Tunnel, this scenario has no core actions associated with it.
+
+```{r}
+#| echo: false
+sce <- snm[6]
+
+viz_counts(
+    data = sscores[[sce]],
+    categorical = "action_id",
+    x_ = "score",
+    y_ = "area",
+    color_ = "level_color",
+    show_legend = FALSE
+)
+```
+
+## Actions Takeaway
 

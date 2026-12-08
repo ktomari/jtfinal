@@ -224,14 +224,16 @@ scenario_scores_by_area <- function(
       area,
       ~area_key[names(area_key) == .x]
     )) %>%
+    dplyr::left_join(y = cb,
+                     by = "score") %>%
+    dplyr::left_join(y = pal_code_tb,
+                     by = "level") %>%
     dplyr::arrange(score) %>%
     dplyr::mutate(hovertext = stringr::str_remove(
       action,
       "^[:alpha:]{2,3}\\-[:digit:]{1,2}\\-[:digit:]{1,2}\\:?\\s"
     )
     )
-  # TODO
-  # split colors along gradients of darkness for higher scores.
   # dplyr::group_by(area, score) %>%
   # dplyr::mutate(score_color = hcl.colors(
   #   n = dplyr::n(),
@@ -303,4 +305,38 @@ sce_unique <- function(
     dplyr::left_join(y = pal, by = "strategy_id")
   
   sda
+}
+
+# Top Actions ----
+
+#' Calculate top quartile actions
+#'
+#' @param ssba dataframe. Scenario Scores by Action
+#'
+#' @returns data.frame
+#' @export
+top_actions <- function(ssba) {
+  top_actions <- ssba %>%
+    dplyr::rowwise() %>%
+    dplyr::mutate(
+      score = sum(dplyr::c_across(tidyselect::all_of(snm)), na.rm = FALSE),
+      sd = sd(dplyr::c_across(tidyselect::all_of(snm)), na.rm = FALSE)
+    ) %>%
+    dplyr::ungroup() %>%
+    dplyr::arrange(score, sd)
+  
+  # Calculate last quartile threshold
+  cutoff <- top_actions$score %>%
+    quantile() %>%
+    `[`(4)
+  
+  # Filter out other quartiles
+  top_actions <- top_actions %>%
+    dplyr::filter(score >= cutoff)
+  
+  top_actions <- top_actions %>%
+    # calculate min rank
+    dplyr::mutate(min_rank = dplyr::min_rank(dplyr::desc(score))) %>%
+    dplyr::arrange(min_rank) %>%
+    dplyr::select(action, action_id, strategy_id, score, sd, min_rank)
 }
