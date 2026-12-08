@@ -77,7 +77,7 @@ viz_counts(
 
 Beyond grouping actions by alignment score, strategy area and scenario, it is useful to identify actions that could be prioritized even when no scenario is favored overall. Below are two lists that assist in filtering out important actions: those that are generally beneficial and those that were identified as key actions for Just Transitions.
 
-### Generally Beneficial Actions {#sec-gen-ben}
+### General Salinity Management Actions {#sec-gen-ben}
 
 In the table below, top actions that at minimum broadly beneficial for salinity management across all scenarios are presented.[^top_actions] Stated differently, these actions rank the highest among all actions that were common to all scenarios. 
 
@@ -88,7 +88,7 @@ This list does not indicate which actions are most impactful or important, but d
 ```{r}
 #| echo: false
 broadly_bene <- adjust_broadly_bene(0.1) %>%
-  dplyr::filter(is_beneficial_across == TRUE) %>%
+  dplyr::filter(all_positive == TRUE) %>%
   dplyr::rowwise() %>%
   dplyr::mutate(sum_broadly_beneficial = sum(dplyr::c_across(tidyselect::all_of(snm)))) %>%
   dplyr::ungroup() %>%
@@ -107,27 +107,33 @@ broadly_bene <- broadly_bene %>%
 kableExtra::kable(broadly_bene)
 ```
 
+
 ### Key Just Transitions Actions
 
 The list of scenarios in Just Transitions offers the key scenarios as envisioned by participants in the "participatory scenario planning" workshops we facilitated. In other words, they do not represent the full gamut of distinct scenarios for the future of Delta salinity management, but they do offer a sample of scenarios determined to be important or noteworthy by workshop participants. 
 
-In order to get a sense of Just Transitions more broadly, it is worth understanding which actions align most strongly between the Adaptation Plan and all scenarios overall. The list of actions below demonstrate the highest alignment scores for all scenarios combined, meaning that actions that are considered "core" and align with multiple scenarios rank the highest. While this list does not represent the most important actions for adaptive salinity management more broadly, they do represent the key actions identified for Just Transitions. 
+In order to get a sense of Just Transitions more broadly, it is worth understanding which actions align most strongly between the Adaptation Plan and all scenarios overall. All of these actions are at least "intermediate" actions for a scenarios to be included. The list of actions below demonstrate the highest alignment scores for all scenarios combined, meaning that actions that are considered "core" and align with multiple scenarios rank the highest. While this list does not represent the most important actions for adaptive salinity management more broadly, they do represent the key actions identified for Just Transitions. 
 
-One important caveat is that scenarios with more highly aligned actions have an outsized effect on this ranking. Nevertheless, this list offers a glimpse into how Just Transitions participants might prioritize adaptive actions.
+One important caveat is that scenarios with more highly aligned actions (eg. NGW) have an outsized effect on this ranking. Nevertheless, this list offers a glimpse into how Just Transitions participants might prioritize adaptive actions.
 
-In the table below, a column that indicates each action's overlap with Generally Beneficial Actions (see @sec-gen-ben) is provided.
+In the table below, a column that indicates each action's overlap with General Salinity Management Actions (see @sec-gen-ben) is provided.
 
 ```{r}
 #| echo: false
 
-overall_top_actions <- top_actions(dat$scenario_scores_by_action)
+overall_top_actions <- top_actions(minimize_ssba_scores(dat$scenario_scores_by_action, 0.75))
 
 overall_top_actions %>%
-  dplyr::select(action, score, min_rank) %>%
-  dplyr::rename(rank = min_rank) %>%
-  dplyr::mutate(`generally beneficial` = action %in% broadly_bene$action) %>%
+  dplyr::select(action, score, min_rank, n) %>%
+  dplyr::rename(rank = min_rank, `num. scenarios` = n) %>%
+  dplyr::mutate(`general salinity mgmt` = action %in% broadly_bene$action) %>%
+  dplyr::mutate(`general salinity mgmt` = ifelse(`general salinity mgmt` == TRUE, "yes", "no")) %>%
   kableExtra::kable()
 ```
+
+
+
+
 
 ## Scenarios
 

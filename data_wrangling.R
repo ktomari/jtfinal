@@ -73,7 +73,7 @@ adjust_broadly_bene <- function(value) {
         .fns = ~.x > 0))) %>%
       dplyr::mutate(has_e = (TRUE %in% (dplyr::c_across(tidyselect::all_of(snm)) == original_e))) %>%
     # is beneficial across all scenarios
-      dplyr::mutate(is_beneficial_across = all_positive & has_e) %>%
+      # dplyr::mutate(is_beneficial_across = all_positive & has_e) %>%
       # dplyr::mutate(dplyr::across(
       #   .cols = tidyselect::all_of(snm),
       #   .fns = ~purrr::map_dbl(
@@ -87,7 +87,7 @@ adjust_broadly_bene <- function(value) {
       #     }
       #   )
       # )) %>%
-      dplyr::select(-has_e, -all_positive) %>%
+      # dplyr::select(has_e, all_positive) %>%
       dplyr::ungroup()
   
   if(original_e != value){
@@ -319,6 +319,7 @@ top_actions <- function(ssba) {
   top_actions <- ssba %>%
     dplyr::rowwise() %>%
     dplyr::mutate(
+      n = sum(dplyr::c_across(tidyselect::all_of(snm)) > 0, na.rm = FALSE),
       score = sum(dplyr::c_across(tidyselect::all_of(snm)), na.rm = FALSE),
       sd = sd(dplyr::c_across(tidyselect::all_of(snm)), na.rm = FALSE)
     ) %>%
@@ -338,5 +339,14 @@ top_actions <- function(ssba) {
     # calculate min rank
     dplyr::mutate(min_rank = dplyr::min_rank(dplyr::desc(score))) %>%
     dplyr::arrange(min_rank) %>%
-    dplyr::select(action, action_id, strategy_id, score, sd, min_rank)
+    dplyr::select(action, action_id, strategy_id, n, score, sd, min_rank)
 }
+
+minimize_ssba_scores <- function(ssba, threshold){
+  ssba %>%
+    dplyr::mutate(dplyr::across(
+      .cols = tidyselect::all_of(snm),
+      .fns = ~ifelse(.x < threshold, 0, .x)
+    ))
+} 
+  
