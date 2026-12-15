@@ -1,5 +1,34 @@
 # Run once ----
 
+# Remove alternate names from nodes (eg. "State Lands Commission" is removed
+# because the full title is "California State Lands Commission")
+jt <- dat$jt_nodes %>%
+  dplyr::filter(is_alt_name %in% c(NA, FALSE)) %>%
+  # some entities have multiple org_types, so pick first one.
+  dplyr::mutate(
+    dplyr::across(.cols = tidyselect::starts_with("org_type"),
+                  .fns = function(vec){
+                    purrr::map_chr(.x = vec,
+                                   .f = function(x){
+                                     stringr::str_split_1(x, "\\;") %>%
+                                       `[`(1)
+                                   })
+                  })
+  ) %>%
+  dplyr::select(-is_alt_name)
+
+jt_edges <- dat$pozzi_edges %>%
+  dplyr::mutate(from = purrr::map_chr(.x = ego,
+                                      .f = function(x){
+                                        jt$entity[jt$jtid == x]
+                                      })) %>%
+  dplyr::mutate(to = purrr::map_chr(.x = alter,
+                                    .f = function(x){
+                                      jt$entity[jt$jtid == x]
+                                    })) %>%
+  dplyr::rename(weight = count) %>%
+  dplyr::select(from, to, weight)
+
 ## Convert All Broadly Beneficial
 
 # dat$scenario_scores_by_action2 <- dat$scenario_scores_by_action %>%
@@ -30,11 +59,11 @@
 create_cb <- function(ssba){
   cb <- data.frame(
     level = c(
-      "Core",
-      "Intermediate",
-      "Peripheral",
-      "Broadly Beneficial",
-      "Unrelated"
+      "Fully Aligned",
+      "Mostly Aligned",
+      "Moderately Aligned",
+      "Slightly Aligned",
+      "Unaligned"
     ),
     score = ssba %>%
       dplyr::select(tidyselect::all_of(snm)) %>%
@@ -350,3 +379,45 @@ minimize_ssba_scores <- function(ssba, threshold){
     ))
 } 
   
+## Actors ----
+
+# scenario organization roles ----
+org_roles <- purrr::map(
+  .x = snm,
+  .f = function(scenario_){
+    scores <- dat$scenario_scores_by_action %>%
+      dplyr::select(strategy_id, action_id, !!scenario_) %>%
+      dplyr::rename(score := !!sym(scenario_)) %>%
+      dplyr::filter(score > 0) %>%
+      summarize(score = sum(score), .by = "strategy_id")
+    
+    leads <- dat$da_strategies_orgs %>%
+      dplyr::select(strategy_id, strategy_role_type, jtid) %>%
+      dplyr::filter(strategy_role_type == "lead" &
+                      strategy_id %in% scores$strategy_id) %>%
+      dplyr::left_join(scores, by = "strategy_id") %>%
+      dplyr::summarise(score = sum(score), .by = "jtid") %>%
+      dplyr::arrange(score) %>%
+      dplyr::mutate(strategy_role_type = "lead")
+    
+    partners <- dat$da_strategies_orgs %>%
+      dplyr::select(strategy_id, strategy_role_type, jtid) %>%
+      dplyr::filter(strategy_role_type == "partners" &
+                      strategy_id %in% scores$strategy_id) %>%
+      dplyr::left_join(scores, by = "strategy_id") %>%
+      dplyr::summarise(score = sum(score), .by = "jtid") %>%
+      dplyr::arrange(score) %>%
+      dplyr::mutate(strategy_role_type = "partners")
+    
+    leads %>%
+      dplyr::bind_rows(partners) %>%
+      dplyr::mutate(scenario = scenario_)
+  }
+) %>%
+  dplyr::bind_rows() %>%
+  dplyr::left_join(
+    y = jt %>%
+      dplyr::select(-source),
+    by = "jtid"
+  ) %>%
+  dplyr::select(scenario, entity, score, strategy_role_type, dplyr::everything())

@@ -34,11 +34,11 @@ The Adaptation Plan helpfully describes 22 management strategies with a total of
 
 In this analysis, we examined all scenarios of the Just Transitions project, minus **Business As Usual**, and adding the general potential future condition of **Increased Flows** into the Delta by reducing southern water exports. We wanted to see how well each of these scenarios compared to the potential future actions listed in the Adaptation Plan (AP). We specifically looked at how each implementation action in the AP aligned with each scenario. We rated each of the 129 actions at various levels of alignment, from most closely aligned to unaligned:
 
-* Core. Is the action a "core" function of the Just Transitions scenario?
-* Intermediate. Does the action have an "intermediate" function in the scenario? This could mean that the action is closely aligned, but in some small way deviates from the intended scope of the scenario.
-* Peripheral. Is the action a "peripheral" component of the scenario? In this case, the action could play a role in realizing the scenario, but is not a defining action for the scenario.
-* Broadly Beneficial. Does this action have broadly beneficial effects on Delta salinity management and potentially work in parallel to the scenario? In other words, the action could be useful, but does not fall in the scope of the scenario's intended interventions in Delta environmental management.
-* Unrelated. The action is not tied to the scenario.
+* Fully aligned. This action directly aligns with the JT scenario. Implementing the action would advance the scenario. *Is the action a core function of the Just Transitions scenario?*
+* Mostly aligned. This action meets the primary intent of the scenario. *This could mean that the action is closely aligned, but in some small way deviates from the intended scope of the scenario.*
+* Moderately aligned. This action is partially relevant to the JT scenario, but might miss some key elements or require adjustment.
+* Slightly aligned. This action has a general benefit to salinity management in the Delta writ large, but has minimal connection to the JT scenario.
+* Unaligned. This action as no clear connection to the JT scenario or salinity management.
 
 Another way to think about this approach is to consider how "on target" each Adaptation Plan action is for the Just Transitions scenario. This approach does not tell us which actions will have the greatest benefit for salinity management, but it does offer us a sense of how well the scenario "plays nice" with existing considerations of one of the key agencies in Delta governance.
 
@@ -75,18 +75,12 @@ viz_counts(
 
 ## Prioritizing Actions {#sec-priority_actions}
 
-Beyond grouping actions by alignment score, strategy area and scenario, it is useful to identify actions that could be prioritized even when no scenario is favored overall. Below are two lists that assist in filtering out important actions: those that are generally beneficial and those that were identified as key actions for Just Transitions.
-
-### General Salinity Management Actions {#sec-gen-ben}
-
-In the table below, top actions that at minimum broadly beneficial for salinity management across all scenarios are presented.[^top_actions] Stated differently, these actions rank the highest among all actions that were common to all scenarios. 
-
-This list does not indicate which actions are most impactful or important, but does highlight actions that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing while being undecided about which scenario to pursue.
-
-[^top_actions]: Determined as the top quintile.
+Beyond grouping actions by alignment score, strategy area and scenario, it is useful to identify actions that could be prioritized even when no scenario is specifically favored. Below are two lists that assist in filtering out important actions: those that are *most aligned* with Just Transitions scenarios and those that are *beneficial* across all scenarios (and therefore broadly relevant).
 
 ```{r}
 #| echo: false
+
+# minimum beneficial
 broadly_bene <- adjust_broadly_bene(0.1) %>%
   dplyr::filter(all_positive == TRUE) %>%
   dplyr::rowwise() %>%
@@ -102,48 +96,69 @@ threshold <- broadly_bene$score %>%
 
 broadly_bene <- broadly_bene %>%
   dplyr::filter(score >= threshold) %>%
-  dplyr::mutate(rank = dplyr::min_rank(dplyr::desc(score)))
+  dplyr::mutate(Rank = dplyr::min_rank(dplyr::desc(score))) %>%
+  dplyr::rename(
+    Action = action,
+    Score = score,
+    Keywords = keywords)
 
-kableExtra::kable(broadly_bene)
+# Most Aligned Actions
+overall_top_actions <- top_actions(minimize_ssba_scores(dat$scenario_scores_by_action, 0.75)) %>%
+  dplyr::rename(
+    Action = action,
+    Score = score,
+    Rank = min_rank,
+    `Num. Scenarios` = n) %>%
+  dplyr::mutate(`Min. Beneficial` = Action %in% broadly_bene$Action) %>%
+  dplyr::mutate(`Min. Beneficial` = ifelse(`Min. Beneficial` == TRUE, "yes", "no"))
+
+# Modifying min beneficial
+broadly_bene <- broadly_bene %>%
+  dplyr::mutate(`Most Aligned` = Action %in% overall_top_actions$Action) %>%
+  dplyr::mutate(`Most Aligned` = ifelse(`Most Aligned` == TRUE, "yes", "no"))
 ```
 
-
-### Key Just Transitions Actions
+### "Most Aligned Actions" Across JT Scenarios
 
 The list of scenarios in Just Transitions offers the key scenarios as envisioned by participants in the "participatory scenario planning" workshops we facilitated. In other words, they do not represent the full gamut of distinct scenarios for the future of Delta salinity management, but they do offer a sample of scenarios determined to be important or noteworthy by workshop participants. 
 
-In order to get a sense of Just Transitions more broadly, it is worth understanding which actions align most strongly between the Adaptation Plan and all scenarios overall. All of these actions are at least "intermediate" actions for a scenarios to be included. The list of actions below demonstrate the highest alignment scores for all scenarios combined, meaning that actions that are considered "core" and align with multiple scenarios rank the highest. While this list does not represent the most important actions for adaptive salinity management more broadly, they do represent the key actions identified for Just Transitions. 
+In order to get a sense of Just Transitions more broadly, it is worth understanding which actions align most strongly between the Adaptation Plan and Just Transition scenarios. All of these actions are rated either "Mostly Aligned" or "Fully Aligned" for at least one scenario. The list of actions below demonstrate the highest alignment scores for all scenarios combined, meaning that actions that are "fully aligned" and rated as such for multiple scenarios rank the highest. While this list does not represent the most important actions for adaptive salinity management more broadly, they do represent the key actions identified for Just Transitions. 
 
 One important caveat is that scenarios with more highly aligned actions (eg. NGW) have an outsized effect on this ranking. Nevertheless, this list offers a glimpse into how Just Transitions participants might prioritize adaptive actions.
 
-In the table below, a column that indicates each action's overlap with General Salinity Management Actions (see @sec-gen-ben) is provided.
+In the table below, a column that indicates each action's overlap with Minimum Beneficial Actions (see the follow section, @sec-gen-ben) is provided.
 
 ```{r}
 #| echo: false
 
-overall_top_actions <- top_actions(minimize_ssba_scores(dat$scenario_scores_by_action, 0.75))
-
 overall_top_actions %>%
-  dplyr::select(action, score, min_rank, n) %>%
-  dplyr::rename(rank = min_rank, `num. scenarios` = n) %>%
-  dplyr::mutate(`general salinity mgmt` = action %in% broadly_bene$action) %>%
-  dplyr::mutate(`general salinity mgmt` = ifelse(`general salinity mgmt` == TRUE, "yes", "no")) %>%
+  dplyr::select(Action, Score, Rank, `Num. Scenarios`, `Min. Beneficial`) %>%
   kableExtra::kable()
 ```
 
+### "Minimum Beneficial Actions" for Salinity Management Across Scenarios {#sec-gen-ben}
 
+In the table below, top actions that at minimum beneficial for salinity management across all scenarios are presented.[^top_actions] Stated differently, these actions rank the highest among all actions that were common to all scenarios. 
 
+This list does not indicate which actions are most impactful or important, but does highlight actions that could work in tandem with any of the scenarios. These actions are all-around good candidates to begin implementing.
 
+[^top_actions]: Determined as the top quintile.
+
+```{r}
+#| echo: false
+
+kableExtra::kable(broadly_bene)
+```
 
 ## Scenarios
 
-In the following subsections, each scenario is examined individually. All scenarios have stacked bar graphs that list all relevant actions. The graphs are ordered such that the highest aligned strategy areas appear at the top, and the highest aligned actions appear on the right extremity in lime green. (All actions in the same color are of equal alignment.) The highest aligned actions indicate the most overlap between Adaptation Actions and the Scenario (not the most important). In other words, if decision makers were to adopt a scenario, the core/lime green actions would be priority actions among the list of 129 adaptation actions in the AP.
+In the following subsections, each scenario is examined individually. All scenarios have stacked bar graphs that list all relevant actions. The graphs are ordered such that the highest aligned strategy areas appear at the top, and the highest aligned actions appear on the right extremity in lime green. (All actions in the same color are of equal alignment.) The highest aligned actions indicate the most overlap between Adaptation Actions and the Scenario (not the most important). In other words, if decision makers were to adopt a scenario, the fully aligned/lime green actions would be priority actions among the list of 129 adaptation actions in the AP.
 
-In addition to a bar graph with all relevant actions, each subsection considers the actions in the scenario that fall under the priority lists discussed above (@sec-priority_actions). For some scenarios, the list of core actions that fall onto these priority lists are few to none, so instead their intermediate actions are highlighted if possible.
+In addition to a bar graph with all relevant actions, each subsection considers the actions in the scenario that fall under the priority lists discussed above (@sec-priority_actions). For some scenarios, the list of fully aligned actions that fall onto these priority lists are few to none, so instead their intermediately aligned actions are highlighted if possible.
 
 ### Eco Machine
 
-Unsurprisingly, the highest aligned strategy area is Ecosystem strategies. Most of the "core" actions also fall under the Ecosystem heading (n = `r sscores[[snm[1]]] %>% dplyr::filter(score == 1 & area == "Ecosystem") %>% nrow()`). 
+Unsurprisingly, the highest aligned strategy area is Ecosystem strategies. Most of the "fully aligned" actions also fall under the Ecosystem heading (n = `r sscores[[snm[1]]] %>% dplyr::filter(score == 1 & area == "Ecosystem") %>% nrow()`). 
 
 ```{r}
 #| echo: false
@@ -159,15 +174,16 @@ viz_counts(
 )
 ```
 
-Some of these core actions are also in the priority lists of key JT and generally beneficial actions, like ECO-1-1. The table below shows core Eco Machine actions that are present in these two lists. If decision makers are undecided about which scenario to pursue but favor Eco Machine more strongly, these would be safe options to prioritize.
+Some of these fully aligned actions are also in the priority lists of Most Aligned Actions and Minimum Beneficial Actions, like ECO-1-1. The table below shows fully aligned Eco Machine actions that are present in these two lists. If decision makers are undecided about which scenario to pursue but favor Eco Machine more strongly, these would be safe options to prioritize.
 
 ```{r}
 #| echo: false
 sp1 <- sscores[[sce]] %>%
   dplyr::filter(score == 1 & 
-                  action %in% broadly_bene$action & 
-                  action %in% overall_top_actions$action) %>%
-  dplyr::select(action)
+                  action %in% broadly_bene$Action & 
+                  action %in% overall_top_actions$Action) %>%
+  dplyr::select(action) %>%
+  dplyr::rename(Action = action)
 
 sp1 %>%
   kableExtra::kable()
@@ -175,7 +191,7 @@ sp1 %>%
 
 ### New Green Watershed
 
-Compared to other scenarios, NGW has the great number of Adaptation Plan actions overall, and the greatest number of "core" actions. This means it has the highest alignment with the AP and the greatest number of opportunities for planning a climate resilient Delta. However, this also suggests the highest complexity, requiring unparalleled collaboration in its governance.
+Compared to other scenarios, NGW has the great number of Adaptation Plan actions overall, and the greatest number of "fully aligned" actions. This means it has the highest alignment with the AP and the greatest number of opportunities for planning a climate resilient Delta. However, this also suggests the highest complexity, requiring unparalleled collaboration in its governance.
 
 ```{r}
 #| echo: false
@@ -191,18 +207,18 @@ viz_counts(
 )
 ```
 
-A number of its core actions fall under the priority lists as well. Again, these core actions are both generally beneficial and key JT actions. There is a strong overlap between Eco Machine and New Green Watershed, so many of the core actions are shared between these scenarios. However, NGW also has some distinctive priority actions which are indicated under the column `Unique`.
+A number of its fully aligned actions fall under the priority lists as well. Again, these fully aligned actions are both Minimum Beneficial Actions and Most Aligned Actions. There is a strong overlap between Eco Machine and New Green Watershed: all of the fully aligned actions in the priority lists are shared between these scenarios.
 
 ```{r}
 #| echo: false
 
 sp2 <- sscores[[sce]] %>%
   dplyr::filter(score == 1 & 
-                  action %in% broadly_bene$action & 
-                  action %in% overall_top_actions$action) %>%
+                  action %in% broadly_bene$Action & 
+                  action %in% overall_top_actions$Action) %>%
   dplyr::select(action) %>%
-  dplyr::mutate(`Unique` = !(action %in% sp1$action)) %>%
-  dplyr::arrange(dplyr::desc(`Unique`))
+  dplyr::mutate(`Unique` = !(action %in% sp1$Action)) %>%
+  dplyr::rename(Action = action)
 
 sp2 %>%
   kableExtra::kable()
@@ -210,7 +226,7 @@ sp2 %>%
 
 ### Tunnel
 
-The Tunnel has no core adaptive actions associated with it based on the Just Transitions alignment rating system. However, two water supply reliability actions do have intermediate alignment.
+The Tunnel has no "fully aligned" adaptive actions associated with it based on the Just Transitions alignment rating system. However, two water supply reliability actions are "mostly aligned."
 
 ```{r}
 #| echo: false
@@ -226,9 +242,9 @@ viz_counts(
 )
 ```
 
-Among these two intermediate actions, only one appears in the list of key Just Transitions actions, and neither appear in the list of broadly beneficial actions.[^tunnel_bene_actions]
+Among these two mostly aligned actions, only one appears in the list of "Most Aligned Actions", and neither appear in the list of broadly beneficial actions.[^tunnel_bene_actions]
 
-[^tunnel_bene_actions]: The Tunnel does share many weakly aligned actions with other scenarios that might be considered broadly beneficial. However, the important point is that none of these fall under the rubric of both generally beneficial across all scenarios and 
+[^tunnel_bene_actions]: The Tunnel does share many weakly aligned actions with other scenarios that might be considered broadly beneficial. However, the important point is that none of these fall under the rubric of both Minimum Beneficial Actions across all scenarios and Most Aligned Actions.
 
 ```{r}
 #| echo: false
@@ -244,7 +260,7 @@ sp3 %>%
 
 ### Bolster & Fortify
 
-This scenario has a number of actions that align with the Adaptation Plan intermediately, but only three core actions.
+This scenario has a number of actions that align with the Adaptation Plan moderately, but only three fully aligned actions.
 
 ```{r}
 #| echo: false
@@ -260,23 +276,21 @@ viz_counts(
 )
 ```
 
-Only one of these core actions fall under the priority lists.
+None of these fully aligned actions fall under both priority lists. Two of the mostly aligned actions fall under both priority lists.
 
 ```{r}
-#| echo: false
-sp4 <- sscores[[sce]] %>%
-  dplyr::filter(score == 1 & 
-                  action %in% broadly_bene$action & 
-                  action %in% overall_top_actions$action) %>%
-  dplyr::select(action)
-
-sp4 %>%
+sscores[[sce]] %>%
+  dplyr::filter(score == 0.75 & 
+                  action %in% overall_top_actions$Action &
+                  action %in% broadly_bene$Action) %>%
+  dplyr::select(action) %>%
   kableExtra::kable()
 ```
 
+
 ### Calling on Reserves
 
-Similar to `r snm[4]`, `r snm[5]` has few core actions. Unlike `r snm[4]`, `r snm[5]` has far fewer intermediate actions. This suggests that many AP actions will only weakly align with `r snm[5]`. In addition, the two core actions of this scenario are distinctive and do not fall under the priority actions lists.
+Similar to `r snm[4]`, `r snm[5]` has few fully aligned actions. Unlike `r snm[4]`, `r snm[5]` has far fewer intermediate actions. This suggests that many AP actions will only weakly align with `r snm[5]`. In addition, the two fully aligned actions of this scenario are distinctive and do not fall under the priority actions lists.
 
 ```{r}
 #| echo: false
@@ -291,15 +305,15 @@ viz_counts(
     show_legend = FALSE
 )
 ```
-
-Only one of the intermediate actions is a key action of Just Transitions. None of the intermediate actions are generally beneficial. 
+Only one of the "mostly aligned" actions is among the "Most Aligned Actions". None of the mostly aligned actions are Minimum Beneficial Actions. 
 
 ```{r}
 #| echo: false
 sp5 <- sscores[[sce]] %>%
   dplyr::filter(score == 0.75 & 
-                  action %in% overall_top_actions$action) %>%
-  dplyr::select(action)
+                  action %in% overall_top_actions$Action) %>%
+  dplyr::select(action) %>%
+  dplyr::rename(Action = action)
 
 sp5 %>%
   kableExtra::kable()
@@ -307,7 +321,7 @@ sp5 %>%
 
 ### Increased Outflow
 
-Similar to Tunnel, this scenario has no core actions associated with it.
+Similar to Tunnel, this scenario has no fully aligned actions associated with it.
 
 ```{r}
 #| echo: false
@@ -323,18 +337,43 @@ viz_counts(
 )
 ```
 
-A few intermediate actions are ranked among the key Just Transitions actions.
+A few "mostly aligned" actions are ranked among the "Most Aligned Actions".
 
 ```{r}
 #| echo: false
 sp6 <- sscores[[sce]] %>%
   dplyr::filter(score == 0.75 & 
-                  action %in% overall_top_actions$action) %>%
-  dplyr::select(action)
+                  action %in% overall_top_actions$Action) %>%
+  dplyr::select(action) %>%
+  dplyr::rename(Action = action)
 
 sp6 %>%
   kableExtra::kable()
 ```
 
 ## Actions Takeaway
+
+# Actors
+
+## Lead Organizations
+
+```{r}
+#| echo: false
+
+org_roles %>%
+      dplyr::filter(strategy_role_type == "lead") %>%
+  type_comparison(data = ., categorical_col = "entity")
+```
+## All Organization Types
+
+```{r}
+#| echo: false
+# lead and partner org types combined
+org_roles %>%
+      # dplyr::group_by(scenario, org_type_detail) %>%
+      dplyr::summarise(score = sum(score), 
+                       .by = c(scenario, org_type_detail)) %>%
+      dplyr::ungroup() %>%
+  type_comparison(data = ., categorical_col = "org_type_detail")
+```
 
